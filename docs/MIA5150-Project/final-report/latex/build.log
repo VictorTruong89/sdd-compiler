@@ -1,6 +1,9 @@
 Rc files read (in order):
   NONE
 Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.log'
+Latexmk: Log file says output to 'main.pdf'
 No existing .aux file, so I'll make a simple one, and require run of *latex.
 Force everything to be remade.
 Latexmk: applying rule 'pdflatex'...
@@ -273,195 +276,223 @@ meta.code.tex)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 
 Package natbib Warning: Citation `chen2026repo0' on page 1 undefined on input l
-ine 66.
+ine 65.
 
 
 Package natbib Warning: Citation `peng2026repogenesis' on page 1 undefined on i
-nput line 66.
+nput line 65.
 
 
 Package natbib Warning: Citation `yang2026zero2repo' on page 1 undefined on inp
-ut line 66.
+ut line 65.
 
 
-LaTeX Warning: Reference `sec:compiler' on page 1 undefined on input line 71.
+LaTeX Warning: Reference `sec:compiler' on page 1 undefined on input line 70.
 
 
-LaTeX Warning: Reference `sec:planted' on page 1 undefined on input line 77.
+LaTeX Warning: Reference `sec:planted' on page 1 undefined on input line 76.
 
 
-LaTeX Warning: Reference `sec:core' on page 1 undefined on input line 80.
+LaTeX Warning: Reference `sec:core' on page 1 undefined on input line 79.
 
 
-LaTeX Warning: Reference `sec:naming' on page 1 undefined on input line 80.
+LaTeX Warning: Reference `sec:naming' on page 1 undefined on input line 79.
 
 
-LaTeX Warning: Reference `sec:list' on page 1 undefined on input line 83.
+LaTeX Warning: Reference `sec:list' on page 1 undefined on input line 82.
 
 
 LaTeX Warning: Reference `sec:silent' on page 1 undefined on input line 85.
 
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
 
 Package natbib Warning: Citation `jimenez2024swebench' on page 1 undefined on i
-nput line 91.
+nput line 92.
 
 
 Package natbib Warning: Citation `yang2024sweagent' on page 1 undefined on inpu
-t line 92.
+t line 93.
 
 
 Package natbib Warning: Citation `liu2025projecteval' on page 1 undefined on in
-put line 92.
+put line 93.
 
 
 Package natbib Warning: Citation `kumarappan2026devbench' on page 1 undefined o
-n input line 93.
+n input line 94.
 
 
 Package natbib Warning: Citation `peng2026repogenesis' on page 1 undefined on i
-nput line 93.
+nput line 94.
 
 
 Package natbib Warning: Citation `chen2026repo0' on page 1 undefined on input l
-ine 93.
+ine 94.
 
 
 Package natbib Warning: Citation `yang2026zero2repo' on page 1 undefined on inp
-ut line 94.
-
-
-Package natbib Warning: Citation `chen2026tracedev' on page 1 undefined on inpu
-t line 97.
-
-
-Package natbib Warning: Citation `tian2026wisespec' on page 1 undefined on inpu
-t line 97.
-
-
-Package natbib Warning: Citation `liu2024halucode' on page 1 undefined on input
- line 99.
-
-
-Package natbib Warning: Citation `zhang2025hallucination' on page 1 undefined o
-n input line 99.
-
-
-Package natbib Warning: Citation `lee2025hallucination' on page 1 undefined on 
-input line 99.
-
-
-Package natbib Warning: Citation `liu2024lost' on page 1 undefined on input lin
-e 102.
-
-
-Package natbib Warning: Citation `levy2024moretokens' on page 1 undefined on in
-put line 102.
-
-
-Package natbib Warning: Citation `he2024format' on page 1 undefined on input li
-ne 103.
-
-
-Package natbib Warning: Citation `sclar2024format' on page 1 undefined on input
- line 103.
-
-
-LaTeX Warning: Reference `sec:limits' on page 1 undefined on input line 104.
-
-
-Package natbib Warning: Citation `edge2024graphrag' on page 1 undefined on inpu
-t line 104.
-
-
-Package natbib Warning: Citation `miller2024errorbars' on page 1 undefined on i
-nput line 106.
-
-
-Package natbib Warning: Citation `zheng2023judge' on page 1 undefined on input 
-line 108.
-
-
-Package natbib Warning: Citation `crupi2025judge' on page 1 undefined on input 
-line 108.
+ut line 95.
 
 [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
 ocal/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/20
 26/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
 
-Package natbib Warning: Citation `harbor_docs' on page 2 undefined on input lin
-e 115.
+Package natbib Warning: Citation `chen2026tracedev' on page 2 undefined on inpu
+t line 98.
 
 
-LaTeX Warning: Reference `sec:list' on page 2 undefined on input line 140.
+Package natbib Warning: Citation `tian2026wisespec' on page 2 undefined on inpu
+t line 99.
 
 
-LaTeX Warning: Reference `fig:pipeline' on page 2 undefined on input line 147.
+Package natbib Warning: Citation `liu2024halucode' on page 2 undefined on input
+ line 102.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 154.
+Package natbib Warning: Citation `zhang2025hallucination' on page 2 undefined o
+n input line 102.
+
+
+Package natbib Warning: Citation `lee2025hallucination' on page 2 undefined on 
+input line 102.
+
+
+Package natbib Warning: Citation `liu2024lost' on page 2 undefined on input lin
+e 106.
+
+
+Package natbib Warning: Citation `levy2024moretokens' on page 2 undefined on in
+put line 106.
+
+
+Package natbib Warning: Citation `he2024format' on page 2 undefined on input li
+ne 107.
+
+
+Package natbib Warning: Citation `sclar2024format' on page 2 undefined on input
+ line 107.
+
+
+LaTeX Warning: Reference `sec:limits' on page 2 undefined on input line 108.
+
+
+Package natbib Warning: Citation `miller2024errorbars' on page 2 undefined on i
+nput line 110.
+
+
+Package natbib Warning: Citation `zheng2023judge' on page 2 undefined on input 
+line 112.
+
+
+Package natbib Warning: Citation `crupi2025judge' on page 2 undefined on input 
+line 112.
 
 
 Package natbib Warning: Citation `lewis2020rag' on page 2 undefined on input li
-ne 156.
+ne 117.
 
 
 Package natbib Warning: Citation `edge2024graphrag' on page 2 undefined on inpu
-t line 158.
+t line 119.
 
 
-LaTeX Warning: Reference `sec:limits' on page 2 undefined on input line 160.
+LaTeX Warning: Reference `sec:compiler' on page 2 undefined on input line 120.
 
 
-LaTeX Warning: Reference `sec:list' on page 2 undefined on input line 181.
+LaTeX Warning: Reference `sec:list' on page 2 undefined on input line 143.
+
+
+Package natbib Warning: Citation `harbor_docs' on page 2 undefined on input lin
+e 151.
+
+
+LaTeX Warning: Reference `sec:arms' on page 2 undefined on input line 155.
 
 [2]
 
-LaTeX Warning: Reference `tab:cases' on page 3 undefined on input line 194.
+LaTeX Warning: Reference `sec:list' on page 3 undefined on input line 176.
+
+
+LaTeX Warning: Reference `fig:pipeline' on page 3 undefined on input line 183.
+
+
+LaTeX Warning: Reference `tab:cases' on page 3 undefined on input line 200.
 
 [3]
 
-LaTeX Warning: Reference `tab:tests' on page 4 undefined on input line 251.
+LaTeX Warning: Reference `tab:tests' on page 4 undefined on input line 268.
 
 
-LaTeX Warning: Reference `sec:core' on page 4 undefined on input line 289.
+LaTeX Warning: Reference `app:results' on page 4 undefined on input line 301.
 
 
-LaTeX Warning: Reference `tab:tests' on page 4 undefined on input line 328.
+LaTeX Warning: Reference `tab:silentci' on page 4 undefined on input line 301.
+
+
+LaTeX Warning: Reference `tab:power' on page 4 undefined on input line 302.
+
+
+LaTeX Warning: Reference `tab:tests' on page 4 undefined on input line 340.
 
 [4]
 
-LaTeX Warning: Reference `tab:main' on page 5 undefined on input line 346.
+LaTeX Warning: Reference `tab:main' on page 5 undefined on input line 354.
 
 
-LaTeX Warning: Reference `tab:tests' on page 5 undefined on input line 399.
+LaTeX Warning: Reference `tab:tests' on page 5 undefined on input line 380.
 
 
-LaTeX Warning: Reference `tab:silent' on page 5 undefined on input line 400.
+LaTeX Warning: Reference `tab:silent' on page 5 undefined on input line 381.
+
+
+LaTeX Warning: Reference `app:results' on page 5 undefined on input line 381.
 
 [5]
 
-LaTeX Warning: Reference `sec:rag' on page 6 undefined on input line 439.
+LaTeX Warning: Reference `sec:rag' on page 6 undefined on input line 431.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 444.
-
-[6]
 No file main.bbl.
 
-Underfull \hbox (badness 3058) in paragraph at lines 500--505
+LaTeX Warning: Reference `app:ai' on page 6 undefined on input line 452.
+
+
+Underfull \vbox (badness 1308) has occurred while \output is active [6]
+Underfull \hbox (badness 3058) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) Ev-ery ta-ble is pro-duced by a script that reads the save
 d runs and needs no model
 
-Underfull \hbox (badness 3758) in paragraph at lines 500--505
+Underfull \hbox (badness 3758) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) 22 and 28, \T1/cmtt/m/n/10 harness/trials/stats/power_plan
 .py \T1/ptm/m/n/10 (+20) (\T1/cmtt/m/n/10 TOPUP=1 \T1/ptm/m/n/10 (+20) adds rou
 nd 27b), and
 
+LaTeX Warning: Reference `sec:stats' on page 7 undefined on input line 486.
+
+
+LaTeX Warning: Reference `sec:stats' on page 7 undefined on input line 486.
+
+
+LaTeX Warning: Reference `sec:stats' on page 7 undefined on input line 503.
+
+
+LaTeX Warning: Reference `sec:core' on page 7 undefined on input line 503.
+
+
+LaTeX Warning: Reference `sec:stats' on page 7 undefined on input line 503.
+
+
+LaTeX Warning: Reference `sec:core' on page 7 undefined on input line 503.
+
+
+LaTeX Warning: Reference `sec:silent' on page 7 undefined on input line 525.
+
+
+LaTeX Warning: Reference `sec:silent' on page 7 undefined on input line 525.
+
+
 Package natbib Warning: There were undefined citations.
 
-[7] (./main.aux)
+[7] [8 <./spec-graph-snapshot.png (PNG copy)>] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -477,17 +508,19 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 (see the transcript file for additional information)</usr/local/texlive/2026/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf
--dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/ti
-mes/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8
-a.pfb>
-Output written on main.pdf (7 pages, 218918 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw
+/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utm
+r8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (8 pages, 737753 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -792,157 +825,152 @@ meta.code.tex)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
 
 Package natbib Warning: Citation `chen2026repo0' on page 1 undefined on input l
-ine 66.
+ine 65.
 
 
 Package natbib Warning: Citation `peng2026repogenesis' on page 1 undefined on i
-nput line 66.
+nput line 65.
 
 
 Package natbib Warning: Citation `yang2026zero2repo' on page 1 undefined on inp
-ut line 66.
+ut line 65.
 
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
 
 Package natbib Warning: Citation `jimenez2024swebench' on page 1 undefined on i
-nput line 91.
+nput line 92.
 
 
 Package natbib Warning: Citation `yang2024sweagent' on page 1 undefined on inpu
-t line 92.
+t line 93.
 
 
 Package natbib Warning: Citation `liu2025projecteval' on page 1 undefined on in
-put line 92.
+put line 93.
 
 
 Package natbib Warning: Citation `kumarappan2026devbench' on page 1 undefined o
-n input line 93.
+n input line 94.
 
 
 Package natbib Warning: Citation `peng2026repogenesis' on page 1 undefined on i
-nput line 93.
+nput line 94.
 
 
 Package natbib Warning: Citation `chen2026repo0' on page 1 undefined on input l
-ine 93.
+ine 94.
 
 
 Package natbib Warning: Citation `yang2026zero2repo' on page 1 undefined on inp
-ut line 94.
-
-
-Package natbib Warning: Citation `chen2026tracedev' on page 1 undefined on inpu
-t line 97.
-
-
-Package natbib Warning: Citation `tian2026wisespec' on page 1 undefined on inpu
-t line 97.
-
-
-Package natbib Warning: Citation `liu2024halucode' on page 1 undefined on input
- line 99.
-
-
-Package natbib Warning: Citation `zhang2025hallucination' on page 1 undefined o
-n input line 99.
-
-
-Package natbib Warning: Citation `lee2025hallucination' on page 1 undefined on 
-input line 99.
-
-
-Package natbib Warning: Citation `liu2024lost' on page 1 undefined on input lin
-e 102.
-
-
-Package natbib Warning: Citation `levy2024moretokens' on page 1 undefined on in
-put line 102.
-
-
-Package natbib Warning: Citation `he2024format' on page 1 undefined on input li
-ne 103.
-
-
-Package natbib Warning: Citation `sclar2024format' on page 1 undefined on input
- line 103.
-
-
-Package natbib Warning: Citation `edge2024graphrag' on page 1 undefined on inpu
-t line 104.
-
-
-Package natbib Warning: Citation `miller2024errorbars' on page 1 undefined on i
-nput line 106.
-
-
-Package natbib Warning: Citation `zheng2023judge' on page 1 undefined on input 
-line 108.
-
-
-Package natbib Warning: Citation `crupi2025judge' on page 1 undefined on input 
-line 108.
+ut line 95.
 
 [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
 ocal/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/20
 26/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
 
-Package natbib Warning: Citation `harbor_docs' on page 2 undefined on input lin
-e 115.
+Package natbib Warning: Citation `chen2026tracedev' on page 2 undefined on inpu
+t line 98.
 
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 154.
+Package natbib Warning: Citation `tian2026wisespec' on page 2 undefined on inpu
+t line 99.
+
+
+Package natbib Warning: Citation `liu2024halucode' on page 2 undefined on input
+ line 102.
+
+
+Package natbib Warning: Citation `zhang2025hallucination' on page 2 undefined o
+n input line 102.
+
+
+Package natbib Warning: Citation `lee2025hallucination' on page 2 undefined on 
+input line 102.
+
+
+Package natbib Warning: Citation `liu2024lost' on page 2 undefined on input lin
+e 106.
+
+
+Package natbib Warning: Citation `levy2024moretokens' on page 2 undefined on in
+put line 106.
+
+
+Package natbib Warning: Citation `he2024format' on page 2 undefined on input li
+ne 107.
+
+
+Package natbib Warning: Citation `sclar2024format' on page 2 undefined on input
+ line 107.
+
+
+Package natbib Warning: Citation `miller2024errorbars' on page 2 undefined on i
+nput line 110.
+
+
+Package natbib Warning: Citation `zheng2023judge' on page 2 undefined on input 
+line 112.
+
+
+Package natbib Warning: Citation `crupi2025judge' on page 2 undefined on input 
+line 112.
 
 
 Package natbib Warning: Citation `lewis2020rag' on page 2 undefined on input li
-ne 156.
+ne 117.
 
 
 Package natbib Warning: Citation `edge2024graphrag' on page 2 undefined on inpu
-t line 158.
+t line 119.
 
-[2] [3] [4] [5]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 444.
+Package natbib Warning: Citation `harbor_docs' on page 2 undefined on input lin
+e 151.
 
-[6] (./main.bbl [7]) [8]
-Underfull \hbox (badness 3058) in paragraph at lines 500--505
+[2] [3] [4] [5] (./main.bbl [6] [7])
+Underfull \hbox (badness 3058) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) Ev-ery ta-ble is pro-duced by a script that reads the save
 d runs and needs no model
 
-Underfull \hbox (badness 3758) in paragraph at lines 500--505
+Underfull \hbox (badness 3758) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) 22 and 28, \T1/cmtt/m/n/10 harness/trials/stats/power_plan
 .py \T1/ptm/m/n/10 (+20) (\T1/cmtt/m/n/10 TOPUP=1 \T1/ptm/m/n/10 (+20) adds rou
 nd 27b), and
 
 Package natbib Warning: There were undefined citations.
 
-[9] (./main.aux
+[8] [9] [10 <./spec-graph-snapshot.png (PNG copy)>] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
 
-) )
+)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
 (see the transcript file for additional information)</usr/local/texlive/2026/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf
--dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/ti
-mes/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8
-a.pfb>
-Output written on main.pdf (9 pages, 233731 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw
+/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utm
+r8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (10 pages, 752564 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
 Latexmk: Examining 'main.log'
 Latexmk: Found input bbl file 'main.bbl'
+Latexmk: References changed.
 Latexmk: References changed.
 Latexmk: Log file says output to 'main.pdf'
 Latexmk: Using bibtex to make bibliography file(s).
@@ -1233,31 +1261,22 @@ meta.code.tex)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
-(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg) [1{/usr/loc
-al/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texliv
-e/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2026/texmf-di
-st/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 154.
-
-
-Underfull \vbox (badness 3482) has occurred while \output is active [2]
-[3] [4] [5] [6]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 444.
-
-(./main.bbl [7] [8])
-Underfull \hbox (badness 3058) in paragraph at lines 500--505
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [1{/usr/local/t
+exlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/20
+26/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2026/texmf-dist/f
+onts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3] [4]
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+(./main.bbl [6] [7])
+Underfull \hbox (badness 3058) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) Ev-ery ta-ble is pro-duced by a script that reads the save
 d runs and needs no model
 
-Underfull \hbox (badness 3758) in paragraph at lines 500--505
+Underfull \hbox (badness 3758) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) 22 and 28, \T1/cmtt/m/n/10 harness/trials/stats/power_plan
 .py \T1/ptm/m/n/10 (+20) (\T1/cmtt/m/n/10 TOPUP=1 \T1/ptm/m/n/10 (+20) adds rou
 nd 27b), and
-[9] (./main.aux)
+[8] [9] [10 <./spec-graph-snapshot.png (PNG copy)>] (./main.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -1265,17 +1284,19 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 (see the transcript file for additional information)</usr/local/texlive/2026/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf
--dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/ti
-mes/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8
-a.pfb>
-Output written on main.pdf (9 pages, 235463 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw
+/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utm
+r8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (10 pages, 754289 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
@@ -1571,45 +1592,38 @@ meta.code.tex)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
-(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg) [1{/usr/loc
-al/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texliv
-e/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2026/texmf-di
-st/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 154.
-
-
-Underfull \vbox (badness 3482) has occurred while \output is active [2]
-[3] [4] [5] [6]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@textsuperscript' on input line 444.
-
-(./main.bbl [7] [8])
-Underfull \hbox (badness 3058) in paragraph at lines 500--505
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/psnfss/ts1ptm.fd) [1{/usr/local/t
+exlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/20
+26/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/texlive/2026/texmf-dist/f
+onts/enc/dvips/cm-super/cm-super-t1.enc}] [2] [3] [4]
+Underfull \vbox (badness 10000) has occurred while \output is active [5]
+(./main.bbl [6] [7])
+Underfull \hbox (badness 3058) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) Ev-ery ta-ble is pro-duced by a script that reads the save
 d runs and needs no model
 
-Underfull \hbox (badness 3758) in paragraph at lines 500--505
+Underfull \hbox (badness 3758) in paragraph at lines 474--479
 \T1/ptm/m/n/10 (+20) 22 and 28, \T1/cmtt/m/n/10 harness/trials/stats/power_plan
 .py \T1/ptm/m/n/10 (+20) (\T1/cmtt/m/n/10 TOPUP=1 \T1/ptm/m/n/10 (+20) adds rou
 nd 27b), and
-[9] (./main.aux) )
+[8] [9] [10 <./spec-graph-snapshot.png (PNG copy)>] (./main.aux) )
 (see the transcript file for additional information)</usr/local/texlive/2026/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf
--dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fo
-nts/type1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/font
-s/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/
-type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
-pe1/urw/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/ti
-mes/utmr8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8
-a.pfb>
-Output written on main.pdf (9 pages, 235463 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
+e1/public/cm-super/sftt0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1
+/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/cm-super/sftt1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw
+/times/utmb8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utm
+r8a.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (10 pages, 754289 bytes).
 Transcript written on main.log.
 Latexmk: Getting log file 'main.log'
 Latexmk: Examining 'main.fls'
