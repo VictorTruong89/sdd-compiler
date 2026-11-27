@@ -4,6 +4,12 @@
 > 2026-09-14). Seven feature specs built, 754 tests at the close. Its design record is frozen in
 > [`sdd/archive/rel-01/`](sdd/archive/rel-01/README.md). **rel02 is open** (2026-10-11):
 > [`sdd/design/rel-02/rel02_brainstorm.md`](sdd/design/rel-02/rel02_brainstorm.md).
+>
+> **What the course study found (rel02, Nov 2026):** on six public Zero2Repo cases with planted
+> contradictions, the compiled graph did not make a coding agent's code better. What helped was
+> telling the agent where the contradictions are, and a plain conflict list from one LLM review helped
+> as much as the compiler's flags. Details in the
+> [final report](docs/MIA5150-Project/final-report/latex/main.pdf).
 
 A compiler for specifications. It turns a folder of Markdown spec files into a **spec graph**: every
 atomic claim as a node, classified by layer and family, linked to the claims it relates to, with every
@@ -69,6 +75,18 @@ PYTHONPATH=src python docs/lectures/sdd-compiler-as-built/scripts/build_viewer.p
 xdg-open graph.html           # or open it in any browser
 ```
 
+`--label` names the page (the browser tab and the header). Conflicts you judged `false` (below) are
+hidden, with the links they created, as `sddc export` does; the header counts them. Add
+`--ignore-verdicts` to see the raw store.
+
+![The interactive spec-graph explorer: families on the left, the selected family's claims as a graph in the middle, the selected claim's details and open conflicts on the right](docs/MIA5150-Project/final-report/latex/spec-graph-snapshot.png)
+
+*The explorer on a compiled Zero2Repo case (case001, 323 claims, 59 open conflicts after 11 false
+alarms were judged). The selected family, "local time", holds a contradiction planted for the course
+study: the interface contract rounds a local time's fraction to the nearest microsecond (the selected
+claim), while the PRD truncates it after the sixth digit. That store is a trial working copy and is
+not in the repository; the R18 graph below is one you can build and open yourself.*
+
 - **Families** (left): sorted by open conflicts, by size or A–Z. The filter also matches alternative
   names (aliases).
 - **Graph**: the selected family's claims. The text inside each circle is its layer (L1 behaviour, L4
@@ -83,8 +101,10 @@ xdg-open graph.html           # or open it in any browser
   every relation.
 - **Find**: any claim by id or words. `graph.html#N-000008` opens straight on a claim.
 
-**The R18 graph of this repository's own specs** is in `sdd/archive/rel-01/trial_01/full-corpus/`: open
-`sdd/archive/rel-01/trial_01/full-corpus/graph.html` directly, or run `sddc --root sdd/archive/rel-01/trial_01/full-corpus status`.
+**The R18 graph of this repository's own specs** is in `sdd/archive/rel-01/trial_01/full-corpus/`. Its
+saved `graph.html` was built before the conflicts were judged, so it still shows all 381 as open. Build
+a current one with the command above on `sdd/archive/rel-01/trial_01/full-corpus/.sdd`: 950 claims and
+1 open conflict, 380 judged false. Or run `sddc --root sdd/archive/rel-01/trial_01/full-corpus status`.
 
 ### Record what you think of a conflict
 
@@ -92,9 +112,10 @@ xdg-open graph.html           # or open it in any browser
 sddc conflicts judge CF-000043 --verdict false --note "different components, no conflict"
 ```
 
-Verdicts go to `.sdd/adjudications.jsonl`, and that is where precision is counted from. On this
-repository's specs most reported conflicts have been false alarms (about 1 in 10 real on an earlier
-sample), so treat each one as a question, not a finding.
+Verdicts go to `.sdd/adjudications.jsonl`, and that is where precision is counted from. Most
+reported conflicts are false alarms: on this repository's own specs (R18) all 381 were judged and 1
+was real; on the course study's six Zero2Repo cases, 203 of the 282 contradictions raised were judged
+false. Treat each one as a question, not a finding.
 
 ---
 
@@ -123,8 +144,13 @@ note; one judged `false` does not appear; with `--allow-open` an undecided one a
 — state your choice in `OPEN_QUESTIONS.md`. A block the owner judged a real duplicate of an earlier one
 is left out (F7 D13). Scoring the code against the checklist is the harness's job, not the compiler's.
 
-*Everything below describes reading the raw `.sdd/` store. It predates the export (R18, `trial_01`) and
-remains as a fallback and as the record of what the graph carries.*
+<details>
+<summary><b>Older guide: reading the raw <code>.sdd/</code> store directly</b> (R18, before the export)</summary>
+
+*Everything in this section describes reading the raw `.sdd/` store. It predates the export (R18,
+`trial_01`) and remains as a fallback and as the record of what the graph carries. Where it says the
+agent must not read verbatim spec text, the export above supersedes it: its packs carry that text on
+purpose (F7).*
 
 ### The rule: the agent reads the graph, never the specs
 
@@ -155,7 +181,7 @@ What it does **not** carry:
 | **Fragments** | 82 nodes have text under 30 characters (`keep id, "unchanged"`) | Read `canonical`, `heading_path` and the node's annotations alongside `text` |
 | **Leakage** | 39 nodes in `trial_01` come from the specs' *Traceability* tables and name the existing `src/` and `tests/` files. A store compiled now does not atomize those sections (`skip_headings`, F1 D14) | Skip any that remain: they describe an earlier implementation, not a requirement |
 | **One missing paragraph** | 1 block never atomized (an open `atomize_failed` item in `review.jsonl`) | Its content is unavailable; note it as a known gap |
-| **Unsettled conflicts** | 381 open, unadjudicated; on an earlier sample about 1 in 10 was real | Treat each as a question (below) |
+| **Unsettled conflicts** | 381 open in the compile; all judged on 2026-09-27: 380 false, 1 real (`adjudications.jsonl`) | Skip those judged `false`; treat the rest as questions (below) |
 
 ### What the agent reads
 
@@ -279,6 +305,8 @@ Compare the generated code with the specs **afterwards, as a person**. Useful me
 
 Each gap you find is either a gap in the graph (a compiler finding) or a gap in the agent.
 
+</details>
+
 ---
 
 ## Repository map
@@ -289,9 +317,9 @@ Each gap you find is either a gap in the graph (a compiler finding) or a gap in 
 | `sdd/specs/` | The compiler's own specs (vision, constitution, F1–F7) — [map](sdd/README.md) |
 | `sdd/design/` | The open release's brainstorm and design notes (`rel-02/`); `releases/` holds the one-page close-outs |
 | `src/sdd_compiler/` · `tests/` | The Python CLI and its tests |
-| `harness/` | Runs a coding agent on a task in a sandbox and scores the result with hidden tests. Outside the compiler (F7 D9); `sddc` never reads it. `harness/tasks/` holds the tasks (`f1-ingest`, `lend-messy`) |
+| `harness/` | Runs a coding agent on a task in a sandbox and scores the result with hidden tests. Outside the compiler (F7 D9); `sddc` never reads it. `tasks/` holds the early tasks (`f1-ingest`, `lend-messy`); `benchmarks/` the trial records of the public benchmarks surveyed (Zero2Repo was used); `trials/` one folder per round (r13–r28) with its record, scripts and scores; `platforms/` setup and smoke tests of the run platforms tried (Harbor, used; Inspect AI) |
 | `docs/lectures/` | Lectures explaining the design, including the as-built beginner's guide |
 | `sdd/archive/rel-01/trial_01/full-corpus/` | The R18 compile of this repository's own `sdd/specs/`: spec copy, graph, explorer — the input to the first code-generation trial |
 | `sdd/archive/rel-01/` | Release 01, frozen: brainstorm and decisions, design notes, gates, measurements, the build plan and issue log, a snapshot of the specs at the close |
 | `sdd/archive/` | Other superseded documents and pre-rel01 brainstorm exports |
-| `docs/MIA5150-Project/` | The course study: the submitted proposal (`project-proposal/`), the F1 pilot result, the metrics survey |
+| `docs/MIA5150-Project/` | The course study: the brief, the submitted proposal (`project-proposal/`), the F1 pilot result, the metrics survey, the interim report, the extra-trials plan, the final report (`final-report/latex/`, NeurIPS template) and the presentation (`presentation/`: slides and script) |

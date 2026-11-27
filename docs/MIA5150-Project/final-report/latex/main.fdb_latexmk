@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1795378267.62149 "main.aux" "main.bbl" "main" 1795378268.0298 0
+["bibtex main"] 1795794071.99569 "main.aux" "main.bbl" "main" 1795794072.39981 0
   "./references.bib" 1795203662.59133 13091 f12fc23826b27f800dc9c67f713e30ae ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1795378267.9543 13329 2ce372772494cb897b3abba0bb9a7dfd "pdflatex"
+  "main.aux" 1795794072.32639 13329 7489e5ca009c1f048554fd1818c8e68f "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795378267.63455 "main.tex" "main.pdf" "main" 1795378268.02993 0
+["pdflatex"] 1795794072.00872 "main.tex" "main.pdf" "main" 1795794072.39993 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -192,12 +192,12 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1794723768 402618 5d40839980024e81cbd3c51f9244cf78 ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1794723900 3466442 137308e61e7432b11491300514a82b33 ""
   "/usr/local/texlive/2026/texmf.cnf" 1794723765 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "main.aux" 1795378267.9543 13329 2ce372772494cb897b3abba0bb9a7dfd "pdflatex"
-  "main.bbl" 1795378267.6303 8657 3b0cc425f5de96fc6fd5588879003228 "bibtex main"
-  "main.out" 1795378267.9543 3935 e3f1ea190319efabdc8d67dad0d82fac "pdflatex"
-  "main.tex" 1795378260.89955 36953 0006b82919ed997b8225a3a9a154935d ""
+  "main.aux" 1795794072.32639 13329 7489e5ca009c1f048554fd1818c8e68f "pdflatex"
+  "main.bbl" 1795794072.00637 8657 3b0cc425f5de96fc6fd5588879003228 "bibtex main"
+  "main.out" 1795794072.32688 3935 e3f1ea190319efabdc8d67dad0d82fac "pdflatex"
+  "main.tex" 1795794061.74834 36953 8f18508853d6a595f0046b2e0e9e0335 ""
   "neurips_2026.sty" 1794973706.52552 13704 f447d3302c8719cb27619a074c876b44 ""
-  "spec-graph-snapshot.png" 1795268344.58566 491885 c727cceba6f38b8ab0eaceb98d597577 ""
+  "spec-graph-snapshot.png" 1795794057.59943 476680 36d04130b122e3dbcdcd8f0729a629be ""
   (generated)
   "main.aux"
   "main.fls"

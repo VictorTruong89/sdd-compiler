@@ -167,7 +167,11 @@ PYTHONPATH=/path/to/sdd-compiler/src \
 xdg-open graph.html        # or open it in any browser; it needs no server
 ```
 
-It reads the store with the compiler's own loader and fills `viewer_template.html`. You get:
+It reads the store with the compiler's own loader and fills `viewer_template.html`. `--label` names
+the page (browser tab and header). Human verdicts are applied as `sddc export` applies them: a conflict
+judged `false` is hidden with the link it created, a node left with no open conflict is shown as
+ambiguous or validated, and the header counts what was hidden (`--ignore-verdicts` shows the raw
+store). You get:
 
 - **Families** on the left, sorted by open conflicts, by size, or A–Z, with a filter that matches
   aliases too;
@@ -176,7 +180,8 @@ It reads the store with the compiler's own loader and fills `viewer_template.htm
   outside the family. Contradictions are dashed red. Each relation type can be switched off. Drag to
   move, scroll to zoom, hover for the text;
 - **Map**: families × layers, each cell showing the count and the worst status. Click a row to open it;
-- **Conflicts**: all 381, filtered by kind or by the current family. Click a member to open it;
+- **Conflicts**: every open conflict, filtered by kind or by the current family. Click a member to
+  open it. On R18 that is 1: all 381 were judged on 2026-09-27, and 380 were false;
 - **Details**: the full node record (text, `file:line` with a copy button, canonical form, family and
   the rule that chose it, terms, ambiguity, conflicts with rationale, every relation);
 - **Find**: any node by id or words. `graph.html#N-000008` opens straight on a node.
