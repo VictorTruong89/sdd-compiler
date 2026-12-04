@@ -9,7 +9,8 @@
 > contradictions, the compiled graph did not make a coding agent's code better. What helped was
 > telling the agent where the contradictions are, and a plain conflict list from one LLM review helped
 > as much as the compiler's flags. Details in the
-> [final report](docs/MIA5150-Project/final-report/latex/main.pdf).
+> [final report](docs/MIA5150-Project/final-report/latex/main.pdf); to rebuild its tables, see
+> [§3](#3-reproduce-the-course-studys-tables-mia-5150-final-report).
 
 A compiler for specifications. It turns a folder of Markdown spec files into a **spec graph**: every
 atomic claim as a node, classified by layer and family, linked to the claims it relates to, with every
@@ -306,6 +307,75 @@ Compare the generated code with the specs **afterwards, as a person**. Useful me
 Each gap you find is either a gap in the graph (a compiler finding) or a gap in the agent.
 
 </details>
+
+---
+
+## 3. Reproduce the course study's tables (MIA 5150 final report)
+
+The report is [`docs/MIA5150-Project/final-report/latex/main.pdf`](docs/MIA5150-Project/final-report/latex/main.pdf).
+Every number in its tables is computed by a script from runs saved in this repository. **No model call,
+no API key and no install are needed**: the scripts use only the Python 3 standard library (tested with
+Python 3.13) and read files tracked in git.
+
+### Rebuild the tables
+
+From the repository root:
+
+```bash
+# Table 2 (claims tested over the six cases), Table 4 (silent-invention intervals),
+# Table 5 (run-to-run spread and power), and the per-cell silent inventions of Table 6
+python3 harness/trials/stats/power_plan.py        # -> harness/trials/stats/power_plan.json
+
+# Table 3 (core % and conflicts named, per case, model and arm), and Table 6 per case
+(cd harness/trials/r27-zero2repo-compiler-export-case006-case010 && python3 notes/tables.py)  # case006, case010
+(cd harness/trials/r24-zero2repo-case016-settled-list            && python3 notes/tables.py)  # case016, incl. the settled list
+(cd harness/trials/r28-zero2repo-case005-conflicts-gaps          && python3 notes/tables.py)  # case005
+(cd harness/trials/r28-zero2repo-case011-conflicts-gaps          && python3 notes/tables.py)  # case011
+(cd harness/trials/r28-zero2repo-case001-conflicts-gaps          && python3 notes/tables.py)  # case001
+
+# Recall and precision of the plain LLM review; round 22 also gives the compiler's on its three cases
+(cd harness/trials/r22-llm-review-baseline && python3 notes/score.py)   # case006, case010, case016
+(cd harness/trials/r28-zero2repo-reviews   && python3 notes/score.py)   # case005, case011, case001
+```
+
+Each script prints its table and rewrites its `notes/*.json` (or `stats/*.json`) output. The outputs are
+committed, so after a run `git status` should show no change. Checked on 2026-12-04 from a clean export
+of this branch: every output came out byte-identical, and the printed Table 2 matches the report.
+
+- **Sensitivity check:** `TOPUP=1 python3 harness/trials/stats/power_plan.py` adds round 27b's two extra
+  Haiku runs on case006 and case010 (n = 5 there instead of 3) and writes `power_plan_topup.json`. The
+  report's tables use the default run.
+- **Table 1** (the cases) is not script output. It comes from each round's `TRIAL.md` and `ANSWER_KEY.md`.
+
+### Random seeds
+
+- **Model runs are not seeded.** Claude Code exposes no seed, so a re-run gives different code; the report
+  measures that spread (Table 5).
+- **Second reader:** the blind run codes are shuffled with `random.Random(2611 + n)`, where n is the number
+  of runs already coded (`harness/trials/r26-second-reader-detection/notes/reader2.py`).
+
+### What a clone cannot rebuild
+
+These depend on `work/` folders, which stay out of git: they hold Zero2Repo's hidden tests, Harbor jobs
+and third-party code whose licence may not allow redistribution.
+
+| Item | Why not | What is committed |
+|---|---|---|
+| Inter-reader agreement (§5, κ = 0.980) | `reader2.py table` needs `work/codes.json` and the raw readings | its outputs `notes/reader2.tsv` and `notes/agreement.json` |
+| Figure 2 (the spec graph) | needs case001's compile store, `work/compile-compiler/.sdd` | the image `final-report/latex/spec-graph-snapshot.png`; the viewer is §1 *Look at it* |
+| The runs themselves | model calls on a Claude subscription, Harbor sandboxes, the hidden tests | each run's saved files under `runs/`, its scores and the agent's `NOTES.md` |
+
+To run a new round, start with [`harness/trials/README.md`](harness/trials/README.md) and the round's
+`TRIAL.md`. Model runs spend budget.
+
+### Build the PDF
+
+```bash
+bash docs/MIA5150-Project/final-report/latex/build.sh    # Docker, TeX Live; no local TeX needed
+```
+
+Or, on Overleaf, upload `main.tex`, `references.bib`, `neurips_2026.sty` and `spec-graph-snapshot.png`
+from that folder.
 
 ---
 

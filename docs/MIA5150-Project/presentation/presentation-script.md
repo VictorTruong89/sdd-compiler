@@ -1,25 +1,27 @@
 # Presentation script: Coding Agents and Self-Contradicting Specifications
 
 MIA 5150 final presentation. 10 minutes plus 5 minutes of questions.
-Goes with `MIA5150-final-presentation.pptx` (12 slides).
+Goes with `MIA5150-final-presentation.pptx` (13 slides).
 
-The timings assume about 140 words per minute and add up to 10:00. Rehearse with a timer. If you run
-long, shorten slides 5 and 8 first. Every number below comes from the final report.
+The timings assume about 140 words per minute and add up to 10:45, over the 10-minute
+slot. Rehearse with a timer, and cut about 0:45, starting with slides 8 and 10. Every number below
+comes from the final report.
 
 | Slide | Topic | Time | Running total |
 |---|---|---|---|
 | 1 | Title | 0:15 | 0:15 |
-| 2 | Problem and claim | 1:20 | 1:35 |
-| 3 | Setup | 0:55 | 2:30 |
-| 4 | Five arms | 0:55 | 3:25 |
-| 5 | The compiler | 0:35 | 4:00 |
-| 6 | Result 1: test scores | 0:45 | 4:45 |
-| 7 | Result 2: naming | 1:05 | 5:50 |
-| 8 | Result 3: flag, not graph | 0:50 | 6:40 |
-| 9 | Result 4: rulings | 0:45 | 7:25 |
-| 10 | Result 5: silent invention | 0:50 | 8:15 |
-| 11 | Limitations and lessons | 1:15 | 9:30 |
-| 12 | Takeaway and questions | 0:30 | 10:00 |
+| 2 | SDD primer | 1:00 | 1:15 |
+| 3 | sdd-compiler | 1:10 | 2:25 |
+| 4 | The spec graph | 0:35 | 3:00 |
+| 5 | Export format | 0:45 | 3:45 |
+| 6 | Setup | 0:55 | 4:40 |
+| 7 | Five arms | 0:50 | 5:30 |
+| 8 | Result 1: test scores | 0:45 | 6:15 |
+| 9 | Result 2: naming | 1:05 | 7:20 |
+| 10 | Result 3: flag, not graph | 0:50 | 8:10 |
+| 11 | Result 4: silent invention | 0:50 | 9:00 |
+| 12 | Limitations and lessons | 1:15 | 10:15 |
+| 13 | Takeaway and questions | 0:30 | 10:45 |
 
 ---
 
@@ -28,23 +30,48 @@ long, shorten slides 5 and 8 first. Every number below comes from the final repo
 Hello, I'm Victor Truong. My project asks one question: when a software specification contradicts
 itself, what actually helps an AI coding agent build the right thing?
 
-## Slide 2: A specification can disagree with itself (1:20)
+## Slide 2: Introduction to spec-driven development (1:00)
 
-In spec-driven development, a coding agent builds from a written specification instead of ad-hoc
-prompts. A real weakness is drift: two documents, or two paragraphs, say different things.
+First, a short primer. In spec-driven development, or SDD, people write down in plain language what
+the software must do. That document is the specification, or spec. An AI coding agent then reads it
+and writes the code. Think of a blueprint: the builder follows the drawings, so a mistake in the
+drawings ends up in the building.
 
-Here is an example from one of our cases. The product requirements say a local time's fraction is
-*truncated* after the sixth digit. The interface contract says it is *rounded* to the nearest
-microsecond. Both cannot be true. An agent that doesn't notice simply builds one side, silently.
+It hurts in four places. First, several people write specs that overlap, and their statements can
+contradict each other. Second, every release adds or upgrades specs, and the new text must still agree
+with everything written before. Third, the same value is repeated in many files; change one, and the
+others can stay outdated. And fourth, people end up rubber-stamping. Reviewing it all by hand
+is almost impossible, and unlike code, plain text has no compiler and no unit tests.
 
-Our proposal claimed that an agent writes better code from a compiled, graph-based specification
-than from the same specification as flat Markdown files.
+## Slide 3: sdd-compiler (1:10)
 
-So, the answer up front: **that claim is not supported**. The graph did not improve the code. What
-helped was telling the agent *where* the conflicts are: a flag, whether it came from our compiler or
-from a plain LLM review.
+To attack this, there is sdd-compiler, or `sddc`, a command-line tool. It takes a folder of Markdown
+specs and returns a graph plus a report of conflicts. First, a language model splits the specs into
+atomic specs, one claim each, with attributes. Second, rules in code connect them and pick which pairs
+to compare. Third, the model checks each pair: do these two contradict?
 
-## Slide 3: Setup (0:55)
+Here is a real one from our study. This atomic spec says a local time's fraction is *rounded* to the
+nearest microsecond. The requirements document says it is *truncated*. Both cannot be true.
+
+Please note: `sddc` is only a proof of concept that assists human review, and building and evaluating
+it is beyond this project. This project asks which format best feeds this graph to an AI coding agent.
+
+## Slide 4: What the spec graph looks like (0:35)
+
+This is what the graph looks like. On the left are the steps; on the right is one compiled case. The
+selected node is the atomic spec you just saw. Red nodes are in an open conflict, red dashed lines are
+contradictions, and grey arrows show one spec refining another.
+
+## Slide 5: How the graph reaches the coding agent (0:45)
+
+So how does the agent get this graph? Not as a graph. `sddc export` flattens it into Markdown files.
+`MAP.md` lists the sections in build order and every open conflict. `CHECKLIST.md` lists all 323
+atomic-spec ids, so nothing is skipped. And each pack holds one section's original text, followed by
+the graph in words: the ids under each block, their attributes, links such as "refines", and each
+open conflict with both quotes. Here is the rounding conflict again. For case001 this comes to about
+17,000 words, three and a half times the plain Markdown.
+
+## Slide 6: Setup (0:55)
 
 We used six cases from Zero2Repo, a public benchmark. Each case has a product requirements document,
 an interface contract, and hidden tests written against that contract: 197 to 476 tests per case.
@@ -58,40 +85,30 @@ Each run has four steps. We plant the faults. The agent builds in a sandbox, see
 specification, and writes down any conflicts it notices in a notes file. Hidden tests are copied in
 afterwards. Then two readers score the notes, and a black-box probe tells us which side the code built.
 
-## Slide 4: Five arms (0:55)
+## Slide 7: Five arms (0:50)
 
-We compared five *arms*. As in a clinical trial, an arm is one condition: same case, same agent, same
-instruction. Only the specification material changes.
+We compared five *arms*: five versions of the same spec. Each contains the full spec text; only the
+conflict flags beside it change. Everything starts from the planted Markdown, our baseline, with no
+flags. On top, our compiler flags some of the planted conflicts, about half to four fifths. Adding the
+ones it missed from the answer key gives the oracle export, a perfect compiler. Below, one plain LLM
+review lists most of them, with a few wrong entries. The settled list adds rulings, on one case only.
+Claude set those rulings by a fixed rule, so it tests whether agents obey, not human judgment.
 
-The baseline is the Markdown as given. The compiler export is our compiler's graph. The oracle export
-adds every conflict the compiler missed, so it plays a perfect compiler. The review list is the
-plainest baseline: the Markdown plus a conflict list from one LLM review. And the settled list is that
-review list after a person struck the false entries and added a ruling to each.
+We measured three things. Core tests are a safety check: is the code worse? *Named* asks whether the
+agent notices a contradiction. *Silent invention* is a narrow check on one kind of hallucination.
 
-We measured three things: core hidden tests passed, conflicts *named* in the notes, and *silent
-invention*, meaning a removed fact the code fills in without saying so.
+## Slide 8: Result 1: hidden-test scores did not move (0:45)
 
-## Slide 5: The compiler under test (0:35)
+First result, in plain terms: the extra material did not make the code worse, and not measurably
+better. Every export and list arm was non-inferior to the Markdown, for both models. On the three
+newest cases, 85 of 96 runs passed every core test, so there was little room to improve.
 
-This is the compiler, `sddc`. It was built outside this project; here it is the tool under test. It
-extracts claims from the Markdown, checks every quote word for word, pairs claims by fixed rules, and
-asks a model whether each pair contradicts. A person strikes the false alarms. On the right is one
-compiled case: red nodes sit in an open conflict, and the selected family is the rounding conflict
-from slide 2.
+This is partly by design. The core score leaves out every test touched by a planted conflict, so it
+checks the rest of the code. Whether agents noticed the conflicts is measured from their notes, next.
 
-## Slide 6: Result 1: hidden-test scores did not move (0:45)
+The extra cost is small: about the same per run for Sonnet, under a dollar more for Haiku.
 
-First result: code quality did not move. Every export and list arm was non-inferior to the Markdown,
-for both models. On the three newest cases, 85 of 96 runs passed every core test, so there was little
-room to improve. Over six cases no arm's gain was significant.
-
-Why? Agents named more conflicts, but they still mostly built side A, the original side, which is what
-the hidden tests check.
-
-The export is also not expensive: for Sonnet a run costs about the same as Markdown; for Haiku it costs
-under a dollar more per run.
-
-## Slide 7: Result 2: flags raise naming in every case (1:05)
+## Slide 9: Result 2: flags raise naming in every case (1:05)
 
 The second result is where the effect is. These charts show the share of planted conflicts the agent
 named, per case. Grey is the Markdown baseline.
@@ -103,7 +120,7 @@ possible with six cases.
 The dark bars are the compiler export. They usually sit between the two, because the compiler flags
 only some of the conflicts. On case005, where it flagged fewer than half, it did not beat the Markdown.
 
-## Slide 8: Result 3: the flag carries the gain, not the graph (0:50)
+## Slide 10: Result 3: the flag carries the gain, not the graph (0:50)
 
 So is it the graph or the flag? Inside the same compiler export, conflicts the compiler flagged were
 named 96 to 100 percent of the time by Haiku. Conflicts it did *not* flag sat in the same packs, yet
@@ -112,16 +129,7 @@ gained nothing consistent: anywhere from minus 22 to plus 22 points.
 And a plain review list, with no graph at all, gave the same gain: 311 of 320 listed conflicts named.
 Flags also stopped silent mistakes: no flagged conflict was ever built on side B without being named.
 
-## Slide 9: Result 4: a person's rulings decide what is built (0:45)
-
-Next, we added a person to the loop. The review lists the conflicts, a person strikes false entries
-and rules on each, and the agent builds. Agents followed 118 of 120 rulings, including 54 of 56
-rulings for side B, which agents without rulings almost never built.
-
-But errors travel too. The list's one false entry misled 5 of 8 runs; once a person struck it, none.
-So the list must be checked before the agent sees it.
-
-## Slide 10: Result 5: no format stops silent invention (0:50)
+## Slide 11: Result 4: no format stops silent invention (0:50)
 
 The last result is a negative one, about hallucination. When we removed a fact that the tests still
 check, agents filled it with a guess and did not say so. Haiku did this for about 70 percent of gaps,
@@ -131,7 +139,7 @@ percent.
 On nltk, a well-known library, every guess matched the real library's value, so the tests rewarded the
 invention. On sloptrim, which is not on PyPI, five gaps were filled with values the tests reject.
 
-## Slide 11: Limitations and what we learned (1:15)
+## Slide 12: Limitations and what we learned (1:15)
 
 Three limitations. The sample is narrow: one model family, one agent, six cases, and every
 specification fits in one context. The same AI assistant planted the items and read the notes; we
@@ -144,10 +152,11 @@ only planting faults made the formats comparable. Build the plainest baseline fi
 review list matched the flags, and running it first would have saved weeks. And change one thing at a
 time: arms run weeks apart drifted, so we interleaved them.
 
-## Slide 12: Takeaway (0:30)
+## Slide 13: Takeaway (0:30)
 
 So the practical takeaway: review the specification once with an LLM, let a person strike false
-entries and rule, and give the agent that settled list beside the specification. For specifications
+entries and rule, and give the agent that settled list beside the specification. In one extra test on
+case016, agents built 118 of 120 rulings, and one unchecked false entry misled 5 of 8 runs. For specifications
 that fit one context, that list is the useful artefact, not a graph. Silent invention is still an open
 problem. The code is on GitHub. Thank you; I'm happy to take questions.
 
@@ -189,3 +198,11 @@ Limitation 1).
 **What does the compiler cost?**
 Compiling a case cost $1.45–3.58 (API-price estimate), once. Export runs cost Sonnet 0.9–1.2× a
 Markdown run; Haiku 1.4–3.1× (4.7× on case001), which is $0.21–0.98 more per run (§5).
+
+**What evidence supports the "settle" step?**
+One extra test on case016 (round 24, 8 runs). The review list's three false entries were struck and a
+ruling added to each entry; the rulings were set by Claude on the owner's behalf by a fixed alternation
+(side B on 7 of 15), not by a person weighing each conflict. Agents built 118 of 120 rulings, including
+54 of 56 side-B rulings that agents without rulings built 0–2 times per arm. The unedited list's one
+false entry had misled 5 of 8 runs; struck, it misled none (0 of 24 runs with no list). One case, so it
+shows agents obey rulings, not how well a person checks a list.
