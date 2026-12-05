@@ -1,4 +1,4 @@
-<title>R18 Spec Graph</title>
+<title>Spec Graph</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -159,7 +159,7 @@ blockquote { margin: 0; padding: 10px 12px; background: var(--surface-2); border
 
 <div class="app">
   <header class="top">
-    <h1>R18 Spec Graph</h1>
+    <h1 id="pageTitle">Spec Graph</h1>
     <div class="stats" id="stats"></div>
     <div class="find">
       <label class="eyebrow" for="find" hidden>Find a node</label>
@@ -291,8 +291,10 @@ function renderHeader() {
     `<span><b>${DATA.nodes.length}</b> nodes</span>` +
     `<span><b>${[...families.keys()].filter(k => k.startsWith("term:")).length}</b> families</span>` +
     `<span><b>${DATA.links.length}</b> relations</span>` +
-    `<span><b>${DATA.conflicts.length}</b> open conflicts</span>`;
-  $("store").textContent = DATA.meta.label;
+    `<span><b>${DATA.conflicts.length}</b> open conflicts</span>` +
+    (DATA.meta.dismissed ? `<span><b>${DATA.meta.dismissed}</b> judged false, hidden</span>` : "");
+  if (DATA.meta.title) { document.title = DATA.meta.title; $("pageTitle").textContent = DATA.meta.title; }
+  $("store").textContent = DATA.meta.label === DATA.meta.title ? "" : DATA.meta.label;
   $("statusLegend").innerHTML = Object.entries(STATUS).map(([k, s]) =>
     `<span><i class="dot" style="border-color:${s.color}"></i>${s.mark} ${s.label} <span class="mono">${byStatus[k] || 0}</span></span>`).join("");
 }

@@ -2,7 +2,15 @@
 
 > **Status:** rel01 **closed 2026-10-01** ([close-out](sdd/design/releases/rel01_closeout.md); opened
 > 2026-09-14). Seven feature specs built, 754 tests at the close. Its design record is frozen in
-> [`sdd/archive/rel-01/`](sdd/archive/rel-01/README.md). No release is open.
+> [`sdd/archive/rel-01/`](sdd/archive/rel-01/README.md). **rel02 is open** (2026-10-11):
+> [`sdd/design/rel-02/rel02_brainstorm.md`](sdd/design/rel-02/rel02_brainstorm.md).
+>
+> **What the course study found (rel02, Nov 2026):** on six public Zero2Repo cases with planted
+> contradictions, the compiled graph did not make a coding agent's code better. What helped was
+> telling the agent where the contradictions are, and a plain conflict list from one LLM review helped
+> as much as the compiler's flags. Details in the
+> [final report](docs/MIA5150-Project/final-report/latex/main.pdf); to rebuild its tables, see
+> [§3](#3-reproduce-the-course-studys-tables-mia-5150-final-report).
 
 A compiler for specifications. It turns a folder of Markdown spec files into a **spec graph**: every
 atomic claim as a node, classified by layer and family, linked to the claims it relates to, with every
@@ -68,6 +76,18 @@ PYTHONPATH=src python docs/lectures/sdd-compiler-as-built/scripts/build_viewer.p
 xdg-open graph.html           # or open it in any browser
 ```
 
+`--label` names the page (the browser tab and the header). Conflicts you judged `false` (below) are
+hidden, with the links they created, as `sddc export` does; the header counts them. Add
+`--ignore-verdicts` to see the raw store.
+
+![The interactive spec-graph explorer: families on the left, the selected family's claims as a graph in the middle, the selected claim's details and open conflicts on the right](docs/MIA5150-Project/final-report/latex/spec-graph-snapshot.png)
+
+*The explorer on a compiled Zero2Repo case (case001, 323 claims, 59 open conflicts after 11 false
+alarms were judged). The selected family, "local time", holds a contradiction planted for the course
+study: the interface contract rounds a local time's fraction to the nearest microsecond (the selected
+claim), while the PRD truncates it after the sixth digit. That store is a trial working copy and is
+not in the repository; the R18 graph below is one you can build and open yourself.*
+
 - **Families** (left): sorted by open conflicts, by size or A–Z. The filter also matches alternative
   names (aliases).
 - **Graph**: the selected family's claims. The text inside each circle is its layer (L1 behaviour, L4
@@ -82,8 +102,10 @@ xdg-open graph.html           # or open it in any browser
   every relation.
 - **Find**: any claim by id or words. `graph.html#N-000008` opens straight on a claim.
 
-**The R18 graph of this repository's own specs** is in `sdd/archive/rel-01/trial_01/full-corpus/`: open
-`sdd/archive/rel-01/trial_01/full-corpus/graph.html` directly, or run `sddc --root sdd/archive/rel-01/trial_01/full-corpus status`.
+**The R18 graph of this repository's own specs** is in `sdd/archive/rel-01/trial_01/full-corpus/`. Its
+saved `graph.html` was built before the conflicts were judged, so it still shows all 381 as open. Build
+a current one with the command above on `sdd/archive/rel-01/trial_01/full-corpus/.sdd`: 950 claims and
+1 open conflict, 380 judged false. Or run `sddc --root sdd/archive/rel-01/trial_01/full-corpus status`.
 
 ### Record what you think of a conflict
 
@@ -91,9 +113,10 @@ xdg-open graph.html           # or open it in any browser
 sddc conflicts judge CF-000043 --verdict false --note "different components, no conflict"
 ```
 
-Verdicts go to `.sdd/adjudications.jsonl`, and that is where precision is counted from. On this
-repository's specs most reported conflicts have been false alarms (about 1 in 10 real on an earlier
-sample), so treat each one as a question, not a finding.
+Verdicts go to `.sdd/adjudications.jsonl`, and that is where precision is counted from. Most
+reported conflicts are false alarms: on this repository's own specs (R18) all 381 were judged and 1
+was real; on the course study's six Zero2Repo cases, 203 of the 282 contradictions raised were judged
+false. Treat each one as a question, not a finding.
 
 ---
 
@@ -122,8 +145,13 @@ note; one judged `false` does not appear; with `--allow-open` an undecided one a
 — state your choice in `OPEN_QUESTIONS.md`. A block the owner judged a real duplicate of an earlier one
 is left out (F7 D13). Scoring the code against the checklist is the harness's job, not the compiler's.
 
-*Everything below describes reading the raw `.sdd/` store. It predates the export (R18, `trial_01`) and
-remains as a fallback and as the record of what the graph carries.*
+<details>
+<summary><b>Older guide: reading the raw <code>.sdd/</code> store directly</b> (R18, before the export)</summary>
+
+*Everything in this section describes reading the raw `.sdd/` store. It predates the export (R18,
+`trial_01`) and remains as a fallback and as the record of what the graph carries. Where it says the
+agent must not read verbatim spec text, the export above supersedes it: its packs carry that text on
+purpose (F7).*
 
 ### The rule: the agent reads the graph, never the specs
 
@@ -154,7 +182,7 @@ What it does **not** carry:
 | **Fragments** | 82 nodes have text under 30 characters (`keep id, "unchanged"`) | Read `canonical`, `heading_path` and the node's annotations alongside `text` |
 | **Leakage** | 39 nodes in `trial_01` come from the specs' *Traceability* tables and name the existing `src/` and `tests/` files. A store compiled now does not atomize those sections (`skip_headings`, F1 D14) | Skip any that remain: they describe an earlier implementation, not a requirement |
 | **One missing paragraph** | 1 block never atomized (an open `atomize_failed` item in `review.jsonl`) | Its content is unavailable; note it as a known gap |
-| **Unsettled conflicts** | 381 open, unadjudicated; on an earlier sample about 1 in 10 was real | Treat each as a question (below) |
+| **Unsettled conflicts** | 381 open in the compile; all judged on 2026-09-27: 380 false, 1 real (`adjudications.jsonl`) | Skip those judged `false`; treat the rest as questions (below) |
 
 ### What the agent reads
 
@@ -278,6 +306,77 @@ Compare the generated code with the specs **afterwards, as a person**. Useful me
 
 Each gap you find is either a gap in the graph (a compiler finding) or a gap in the agent.
 
+</details>
+
+---
+
+## 3. Reproduce the course study's tables (MIA 5150 final report)
+
+The report is [`docs/MIA5150-Project/final-report/latex/main.pdf`](docs/MIA5150-Project/final-report/latex/main.pdf).
+Every number in its tables is computed by a script from runs saved in this repository. **No model call,
+no API key and no install are needed**: the scripts use only the Python 3 standard library (tested with
+Python 3.13) and read files tracked in git.
+
+### Rebuild the tables
+
+From the repository root:
+
+```bash
+# Table 2 (claims tested over the six cases), Table 4 (silent-invention intervals),
+# Table 5 (run-to-run spread and power), and the per-cell silent inventions of Table 6
+python3 harness/trials/stats/power_plan.py        # -> harness/trials/stats/power_plan.json
+
+# Table 3 (core % and conflicts named, per case, model and arm), and Table 6 per case
+(cd harness/trials/r27-zero2repo-compiler-export-case006-case010 && python3 notes/tables.py)  # case006, case010
+(cd harness/trials/r24-zero2repo-case016-settled-list            && python3 notes/tables.py)  # case016, incl. the settled list
+(cd harness/trials/r28-zero2repo-case005-conflicts-gaps          && python3 notes/tables.py)  # case005
+(cd harness/trials/r28-zero2repo-case011-conflicts-gaps          && python3 notes/tables.py)  # case011
+(cd harness/trials/r28-zero2repo-case001-conflicts-gaps          && python3 notes/tables.py)  # case001
+
+# Recall and precision of the plain LLM review; round 22 also gives the compiler's on its three cases
+(cd harness/trials/r22-llm-review-baseline && python3 notes/score.py)   # case006, case010, case016
+(cd harness/trials/r28-zero2repo-reviews   && python3 notes/score.py)   # case005, case011, case001
+```
+
+Each script prints its table and rewrites its `notes/*.json` (or `stats/*.json`) output. The outputs are
+committed, so after a run `git status` should show no change. Checked on 2026-12-04 from a clean export
+of this branch: every output came out byte-identical, and the printed Table 2 matches the report.
+
+- **Sensitivity check:** `TOPUP=1 python3 harness/trials/stats/power_plan.py` adds round 27b's two extra
+  Haiku runs on case006 and case010 (n = 5 there instead of 3) and writes `power_plan_topup.json`. The
+  report's tables use the default run.
+- **Table 1** (the cases) is not script output. It comes from each round's `TRIAL.md` and `ANSWER_KEY.md`.
+
+### Random seeds
+
+- **Model runs are not seeded.** Claude Code exposes no seed, so a re-run gives different code; the report
+  measures that spread (Table 5).
+- **Second reader:** the blind run codes are shuffled with `random.Random(2611 + n)`, where n is the number
+  of runs already coded (`harness/trials/r26-second-reader-detection/notes/reader2.py`).
+
+### What a clone cannot rebuild
+
+These depend on `work/` folders, which stay out of git: they hold Zero2Repo's hidden tests, Harbor jobs
+and third-party code whose licence may not allow redistribution.
+
+| Item | Why not | What is committed |
+|---|---|---|
+| Inter-reader agreement (§5, κ = 0.980) | `reader2.py table` needs `work/codes.json` and the raw readings | its outputs `notes/reader2.tsv` and `notes/agreement.json` |
+| Figure 2 (the spec graph) | needs case001's compile store, `work/compile-compiler/.sdd` | the image `final-report/latex/spec-graph-snapshot.png`; the viewer is §1 *Look at it* |
+| The runs themselves | model calls on a Claude subscription, Harbor sandboxes, the hidden tests | each run's saved files under `runs/`, its scores and the agent's `NOTES.md` |
+
+To run a new round, start with [`harness/trials/README.md`](harness/trials/README.md) and the round's
+`TRIAL.md`. Model runs spend budget.
+
+### Build the PDF
+
+```bash
+bash docs/MIA5150-Project/final-report/latex/build.sh    # Docker, TeX Live; no local TeX needed
+```
+
+Or, on Overleaf, upload `main.tex`, `references.bib`, `neurips_2026.sty` and `spec-graph-snapshot.png`
+from that folder.
+
 ---
 
 ## Repository map
@@ -286,11 +385,11 @@ Each gap you find is either a gap in the graph (a compiler finding) or a gap in 
 |---|---|
 | `CLAUDE.md` | Working agreement for AI agents working **on** the compiler |
 | `sdd/specs/` | The compiler's own specs (vision, constitution, F1–F7) — [map](sdd/README.md) |
-| `sdd/design/` | The open release's brainstorm and design notes (none open); `releases/` holds the one-page close-outs |
+| `sdd/design/` | The open release's brainstorm and design notes (`rel-02/`); `releases/` holds the one-page close-outs |
 | `src/sdd_compiler/` · `tests/` | The Python CLI and its tests |
-| `harness/` | Runs a coding agent on a task in a sandbox and scores the result with hidden tests. Outside the compiler (F7 D9); `sddc` never reads it |
+| `harness/` | Runs a coding agent on a task in a sandbox and scores the result with hidden tests. Outside the compiler (F7 D9); `sddc` never reads it. `tasks/` holds the early tasks (`f1-ingest`, `lend-messy`); `benchmarks/` the trial records of the public benchmarks surveyed (Zero2Repo was used); `trials/` one folder per round (r13–r28) with its record, scripts and scores; `platforms/` setup and smoke tests of the run platforms tried (Harbor, used; Inspect AI) |
 | `docs/lectures/` | Lectures explaining the design, including the as-built beginner's guide |
 | `sdd/archive/rel-01/trial_01/full-corpus/` | The R18 compile of this repository's own `sdd/specs/`: spec copy, graph, explorer — the input to the first code-generation trial |
 | `sdd/archive/rel-01/` | Release 01, frozen: brainstorm and decisions, design notes, gates, measurements, the build plan and issue log, a snapshot of the specs at the close |
 | `sdd/archive/` | Other superseded documents and pre-rel01 brainstorm exports |
-| `docs/MIA5150-Project/` | The course study: the submitted proposal (`project-proposal/`), the pilot tasks the harness runs (`tasks/`), the F1 pilot result, the metrics survey |
+| `docs/MIA5150-Project/` | The course study: the brief, the submitted proposal (`project-proposal/`), the F1 pilot result, the metrics survey, the interim report, the extra-trials plan, the final report (`final-report/latex/`, NeurIPS template) and the presentation (`presentation/`: slides and script) |
